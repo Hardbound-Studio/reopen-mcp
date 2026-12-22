@@ -1,0 +1,25 @@
+{
+  "manifest_version": "0.3",
+  "name": "reopen",
+  "display_name": "Reopen",
+  "version": "1.0.0",
+  "description": "Convert PDFs to Excel and Word with the Reopen app installed on this computer, and check the totals.",
+  "long_description": "This extension starts the Reopen app's own assistant helper. It holds no converter of its own: install Reopen first, then switch on assistant access in Reopen's Settings. Reopen converts the PDFs on this computer and reports whether each table's figures agree with the totals the PDF prints.",
+  "author": { "name": "Hardbound Studio", "url": "https://hardboundstudio.com" },
+  "homepage": "https://reopenpdf.app",
+  "support": "https://reopenpdf.app",
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.js",
+    "mcp_config": { "command": "node", "args": ["${__dirname}/server/index.js"] }
+  },
+  "tools": [
+    { "name": "convert_pdf", "description": "Convert one PDF to Excel or Word on this computer and check its totals." },
+    { "name": "convert_batch", "description": "Convert every PDF in a folder and check across statements." }
+  ],
+  "keywords": ["pdf", "excel", "word", "bank statement", "accounting"],
+  "license": "SEE LICENSE IN https://hardboundstudio.com/eula/reopen/",
+  "privacy_policies": ["https://hardboundstudio.com/privacy/reopen/"],
+  "compatibility": { "platforms": ["win32", "darwin"], "runtimes": { "node": ">=18" } }
+}
